@@ -85,8 +85,8 @@ class CoresColunasCard extends FormattingSettingsCard {
 
     constructor() {
         super();
-        const padrao = ["#610620", "#A02140", "#C98A00", "#2E8B57", "#8A8A82", "#3B6FA0", "#7A4FA3", "#B5B5AC"];
-        for (let i = 0; i < 8; i++) {
+        const padrao = ["#610620", "#A02140", "#C98A00", "#2E8B57", "#8A8A82", "#3B6FA0", "#7A4FA3", "#B5B5AC", "#2E8B57", "#7A1F1F"];
+        for (let i = 0; i < 10; i++) {
             this.cores.push(new formattingSettings.ColorPicker({
                 name: "cor" + (i + 1),
                 displayName: "Cor da coluna " + (i + 1),

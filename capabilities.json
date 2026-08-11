@@ -49,7 +49,9 @@
         "cor5": { "type": { "fill": { "solid": { "color": true } } } },
         "cor6": { "type": { "fill": { "solid": { "color": true } } } },
         "cor7": { "type": { "fill": { "solid": { "color": true } } } },
-        "cor8": { "type": { "fill": { "solid": { "color": true } } } }
+        "cor8": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor9": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor10": { "type": { "fill": { "solid": { "color": true } } } }
       }
     },
     "colunas": {

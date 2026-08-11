@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0.0 (2026-08-11)
+
+- Cores das colunas ampliadas de 8 para **10 slots**, para quadros com mais estados (ex.: funil de negociações com etapas + Ganha + Perdida).
+
 ## 1.3.1.0 (2026-08-11)
 
 - Correção: as cores personalizadas passam a ser presas ao **número da "Ordem das colunas"** (cor N = coluna de ordem N), e não mais à posição de exibição. Antes, quando um filtro removia uma coluna (ex.: sem tarefas Atrasadas), as demais deslizavam e herdavam a cor errada; o verde da "Concluída" virava cinza. Sem campo de ordem, mantém o comportamento por posição.
