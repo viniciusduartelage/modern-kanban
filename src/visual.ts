@@ -139,11 +139,15 @@ export class Visual implements IVisual {
         colunas.sort((a, b) => (a.ordem - b.ordem) || a.nome.localeCompare(b.nome));
         colunas.forEach((c) => c.cartoes.sort((a, b) => a.ordem.localeCompare(b.ordem)));
 
-        // cores personalizadas valem POR POSIÇÃO na ordem de exibição
+        // Cores personalizadas: presas ao NÚMERO da "Ordem das colunas" quando
+        // ele existe (cor N = coluna de ordem N, filtrada ou não; a cor não
+        // desliza quando uma coluna some). Sem ordem definida, cai na posição.
         const cfgCores = this.formattingSettings.coresColunasCard;
         if (cfgCores.ativar.value) {
             colunas.forEach((c, i) => {
-                if (i < cfgCores.cores.length) { c.cor = cfgCores.cores[i].value.value; }
+                const temOrdem = Number.isFinite(c.ordem) && c.ordem >= 1 && c.ordem <= cfgCores.cores.length;
+                const slot = temOrdem ? Math.floor(c.ordem) - 1 : i;
+                if (slot >= 0 && slot < cfgCores.cores.length) { c.cor = cfgCores.cores[slot].value.value; }
             });
         }
 

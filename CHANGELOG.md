@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1.0 (2026-08-11)
+
+- Correção: as cores personalizadas passam a ser presas ao **número da "Ordem das colunas"** (cor N = coluna de ordem N), e não mais à posição de exibição. Antes, quando um filtro removia uma coluna (ex.: sem tarefas Atrasadas), as demais deslizavam e herdavam a cor errada; o verde da "Concluída" virava cinza. Sem campo de ordem, mantém o comportamento por posição.
+
 ## 1.3.0.0 (2026-08-11)
 
 - **Dica de ferramenta nativa do Power BI** no lugar da caixa simples do navegador: mostra o nome de cada campo (título, subtítulo, rótulo e detalhes) com seu valor, no mesmo estilo dos demais visuais, e passa a suportar dicas de página de relatório (report page tooltips).

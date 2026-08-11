@@ -80,7 +80,7 @@ class CoresColunasCard extends FormattingSettingsCard {
     cores: formattingSettings.ColorPicker[] = [];
 
     name: string = "coresColunas";
-    displayName: string = "Cores das colunas (na ordem)";
+    displayName: string = "Cores das colunas (pelo nº de ordem)";
     slices: Array<FormattingSettingsSlice> = [];
 
     constructor() {

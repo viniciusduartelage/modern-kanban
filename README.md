@@ -56,7 +56,7 @@ Todos os grupos ficam no painel padrão de formatação do Power BI:
 | **Título do cartão** | fonte, tamanho, negrito/itálico/sublinhado, cor, quebra em várias linhas |
 | **Subtítulo do cartão** | fonte, tamanho, negrito/itálico/sublinhado, cor |
 
-A **cor de cada coluna** (borda do cabeçalho, contador e faixa dos cartões) tem dois modos: por padrão vem da paleta do tema do relatório, associada ao nome da coluna; ou ligue **"Cores das colunas (na ordem)"** e escolha manualmente até 8 cores, aplicadas às colunas na ordem em que aparecem no quadro (a mesma definida pelo campo "Ordem das colunas").
+A **cor de cada coluna** (borda do cabeçalho, contador e faixa dos cartões) tem dois modos: por padrão vem da paleta do tema do relatório, associada ao nome da coluna; ou ligue **"Cores das colunas (pelo nº de ordem)"** e escolha manualmente até 8 cores. Com o campo "Ordem das colunas" preenchido, a **cor N pertence à coluna de ordem N** e não muda quando um filtro esconde colunas (a cor da "Concluída" continua a mesma com ou sem a "Atrasada" na tela). Sem campo de ordem, as cores seguem a posição de exibição.
 
 ## Exemplo de uso (CRM)
 
