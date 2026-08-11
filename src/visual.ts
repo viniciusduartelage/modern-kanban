@@ -17,6 +17,8 @@ import IVisualHost = powerbi.extensibility.visual.IVisualHost;
 import ISelectionManager = powerbi.extensibility.ISelectionManager;
 import ISelectionId = powerbi.visuals.ISelectionId;
 import DataViewTable = powerbi.DataViewTable;
+import ITooltipService = powerbi.extensibility.ITooltipService;
+import VisualTooltipDataItem = powerbi.extensibility.VisualTooltipDataItem;
 
 import { FormattingSettingsService, formattingSettings } from "powerbi-visuals-utils-formattingmodel";
 import { VisualFormattingSettingsModel } from "./settings";
@@ -30,7 +32,7 @@ interface Cartao {
     titulo: string;
     subtitulo: string;
     rotulo: string;
-    detalhe: string;
+    tooltipItems: VisualTooltipDataItem[];
     ordem: string;
     selectionId: ISelectionId;
     el?: HTMLElement;
@@ -47,6 +49,7 @@ export class Visual implements IVisual {
     private host: IVisualHost;
     private raiz: HTMLElement;
     private selectionManager: ISelectionManager;
+    private tooltipService: ITooltipService;
     private formattingSettings: VisualFormattingSettingsModel;
     private formattingSettingsService: FormattingSettingsService;
     private cartoes: Cartao[] = [];
@@ -55,6 +58,7 @@ export class Visual implements IVisual {
         this.host = options.host;
         this.formattingSettingsService = new FormattingSettingsService();
         this.selectionManager = this.host.createSelectionManager();
+        this.tooltipService = this.host.tooltipService;
         this.raiz = document.createElement("div");
         this.raiz.className = "mk-quadro";
         options.element.appendChild(this.raiz);
@@ -106,11 +110,24 @@ export class Visual implements IVisual {
             const col = mapa.get(nomeCol);
             const ordemCol = idx.ordemColuna >= 0 ? Number(linha[idx.ordemColuna]) : NaN;
             if (!isNaN(ordemCol)) { col.ordem = Math.min(col.ordem, ordemCol); }
+            // dica de ferramenta nativa: nome do campo + valor, por cartão
+            const itens: VisualTooltipDataItem[] = [];
+            const poeItem = (indice: number) => {
+                if (indice < 0) { return; }
+                const valor = this.texto(linha[indice]);
+                if (valor === "") { return; }
+                itens.push({ displayName: tabela.columns[indice].displayName, value: valor });
+            };
+            poeItem(idx.titulo);
+            poeItem(idx.subtitulo);
+            poeItem(idx.rotulo);
+            idx.detalhes.forEach(poeItem);
+
             const cartao: Cartao = {
                 titulo: this.texto(linha[idx.titulo]),
                 subtitulo: idx.subtitulo >= 0 ? this.texto(linha[idx.subtitulo]) : "",
                 rotulo: idx.rotulo >= 0 ? this.texto(linha[idx.rotulo]) : "",
-                detalhe: idx.detalhes.map((d) => this.texto(linha[d])).filter((t) => t !== "").join("\n"),
+                tooltipItems: itens,
                 ordem: idx.ordemCartao >= 0 ? this.chaveOrdem(linha[idx.ordemCartao]) : String(i).padStart(9, "0"),
                 selectionId: this.host.createSelectionIdBuilder().withTable(tabela, i).createSelectionId(),
             };
@@ -223,8 +240,18 @@ export class Visual implements IVisual {
             this.aplicarTexto(s, cfg.subtituloCard.t);
             el.appendChild(s);
         }
-        if (cartao.detalhe) {
-            el.title = cartao.detalhe;
+        if (cartao.tooltipItems.length > 0) {
+            el.addEventListener("mousemove", (e) => {
+                this.tooltipService.show({
+                    dataItems: cartao.tooltipItems,
+                    identities: [cartao.selectionId],
+                    coordinates: [e.clientX, e.clientY],
+                    isTouchEvent: false,
+                });
+            });
+            el.addEventListener("mouseleave", () => {
+                this.tooltipService.hide({ immediately: false, isTouchEvent: false });
+            });
         }
 
         el.addEventListener("click", (e) => {

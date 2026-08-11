@@ -29,7 +29,7 @@ O Modern Kanban resolve os dois lados: é um visual nativo, então **não tem li
 | **Título do cartão** | sim | Texto principal do cartão |
 | **Subtítulo** | não | Segunda linha (ex.: cliente, loja) |
 | **Rótulo (canto do cartão)** | não | Texto pequeno e forte no topo (ex.: data/hora, código) |
-| **Detalhe (hover)** | não | Até **3 campos**; aparecem em linhas na dica ao passar o mouse (ex.: responsável + descrição) |
+| **Detalhe (hover)** | não | Até **3 campos**; entram na dica de ferramenta nativa do cartão (ex.: responsável + descrição) |
 | **Ordem das colunas** | não | Número que ordena as colunas (sem ele: ordem alfabética) |
 | **Ordem dos cartões** | não | Ordena os cartões dentro da coluna; aceita data, número ou texto (sem ele: ordem de chegada) |
 

@@ -4,7 +4,7 @@
                    "displayName":  "Modern Kanban",
                    "guid":  "modernKanban88F56179C1A84593B7B836B229413BFC",
                    "visualClassName":  "Visual",
-                   "version":  "1.2.0.0",
+                   "version":  "1.3.0.0",
                    "description":  "Quadro kanban com colunas por categoria, rolagem interna sem limite de itens e selecao cruzada por cartao ou coluna.",
                    "supportUrl": "https://github.com/viniciusduartelage/modern-rankbars/issues",
                    "gitHubUrl":  ""
@@ -24,5 +24,5 @@
     "stringResources":  [
 
                         ],
-    "version":  "1.2.0.0"
+    "version":  "1.3.0.0"
 }

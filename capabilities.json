@@ -115,6 +115,7 @@
       }
     }
   },
+  "tooltips": { "supportedTypes": { "default": true, "canvas": true } },
   "supportsLandingPage": false,
   "supportsEmptyDataView": true,
   "supportsMultiVisualSelection": true,

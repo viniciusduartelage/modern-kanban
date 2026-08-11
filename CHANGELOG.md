@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0.0 (2026-08-11)
+
+- **Dica de ferramenta nativa do Power BI** no lugar da caixa simples do navegador: mostra o nome de cada campo (título, subtítulo, rótulo e detalhes) com seu valor, no mesmo estilo dos demais visuais, e passa a suportar dicas de página de relatório (report page tooltips).
+
 ## 1.2.0.0 (2026-08-11)
 
 - Controles de fonte no padrão compacto do Power BI (família, tamanho e botões N/I/S no mesmo grupo), no lugar dos switches individuais.
