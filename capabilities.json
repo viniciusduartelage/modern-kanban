@@ -1,0 +1,109 @@
+{
+  "privileges": [],
+  "dataRoles": [
+    { "displayName": "Coluna (fluxo)", "name": "coluna", "kind": "Grouping" },
+    { "displayName": "Título do cartão", "name": "titulo", "kind": "Grouping" },
+    { "displayName": "Subtítulo", "name": "subtitulo", "kind": "Grouping" },
+    { "displayName": "Rótulo (canto do cartão)", "name": "rotulo", "kind": "Grouping" },
+    { "displayName": "Detalhe (hover)", "name": "detalhe", "kind": "Grouping" },
+    { "displayName": "Ordem das colunas", "name": "ordemColuna", "kind": "Grouping" },
+    { "displayName": "Ordem dos cartões", "name": "ordemCartao", "kind": "Grouping" }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "coluna": { "max": 1 },
+          "titulo": { "max": 1 },
+          "subtitulo": { "max": 1 },
+          "rotulo": { "max": 1 },
+          "detalhe": { "max": 1 },
+          "ordemColuna": { "max": 1 },
+          "ordemCartao": { "max": 1 }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            { "for": { "in": "coluna" } },
+            { "for": { "in": "titulo" } },
+            { "for": { "in": "subtitulo" } },
+            { "for": { "in": "rotulo" } },
+            { "for": { "in": "detalhe" } },
+            { "for": { "in": "ordemColuna" } },
+            { "for": { "in": "ordemCartao" } }
+          ],
+          "dataReductionAlgorithm": { "top": { "count": 30000 } }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "colunas": {
+      "properties": {
+        "corFundo": { "type": { "fill": { "solid": { "color": true } } } },
+        "larguraMin": { "type": { "numeric": true } },
+        "raio": { "type": { "numeric": true } },
+        "espaco": { "type": { "numeric": true } }
+      }
+    },
+    "cabecalho": {
+      "properties": {
+        "cabFontFamily": { "type": { "formatting": { "fontFamily": true } } },
+        "cabFontSize": { "type": { "formatting": { "fontSize": true } } },
+        "cabBold": { "type": { "bool": true } },
+        "cabItalic": { "type": { "bool": true } },
+        "cabUnderline": { "type": { "bool": true } },
+        "cabColor": { "type": { "fill": { "solid": { "color": true } } } },
+        "cabUppercase": { "type": { "bool": true } },
+        "mostrarContador": { "type": { "bool": true } },
+        "corTextoContador": { "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
+    "cartoes": {
+      "properties": {
+        "corFundo": { "type": { "fill": { "solid": { "color": true } } } },
+        "raio": { "type": { "numeric": true } },
+        "sombra": { "type": { "bool": true } },
+        "faixaCor": { "type": { "bool": true } },
+        "espessuraFaixa": { "type": { "numeric": true } },
+        "espaco": { "type": { "numeric": true } }
+      }
+    },
+    "rotulo": {
+      "properties": {
+        "rotFontFamily": { "type": { "formatting": { "fontFamily": true } } },
+        "rotFontSize": { "type": { "formatting": { "fontSize": true } } },
+        "rotBold": { "type": { "bool": true } },
+        "rotItalic": { "type": { "bool": true } },
+        "rotUnderline": { "type": { "bool": true } },
+        "rotColor": { "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
+    "titulo": {
+      "properties": {
+        "titFontFamily": { "type": { "formatting": { "fontFamily": true } } },
+        "titFontSize": { "type": { "formatting": { "fontSize": true } } },
+        "titBold": { "type": { "bool": true } },
+        "titItalic": { "type": { "bool": true } },
+        "titUnderline": { "type": { "bool": true } },
+        "titColor": { "type": { "fill": { "solid": { "color": true } } } },
+        "titQuebrar": { "type": { "bool": true } }
+      }
+    },
+    "subtitulo": {
+      "properties": {
+        "subFontFamily": { "type": { "formatting": { "fontFamily": true } } },
+        "subFontSize": { "type": { "formatting": { "fontSize": true } } },
+        "subBold": { "type": { "bool": true } },
+        "subItalic": { "type": { "bool": true } },
+        "subUnderline": { "type": { "bool": true } },
+        "subColor": { "type": { "fill": { "solid": { "color": true } } } }
+      }
+    }
+  },
+  "supportsLandingPage": false,
+  "supportsEmptyDataView": true,
+  "supportsMultiVisualSelection": true,
+  "sorting": { "default": {} }
+}

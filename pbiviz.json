@@ -1,0 +1,28 @@
+{
+    "visual":  {
+                   "name":  "modernKanban",
+                   "displayName":  "Modern Kanban",
+                   "guid":  "modernKanban88F56179C1A84593B7B836B229413BFC",
+                   "visualClassName":  "Visual",
+                   "version":  "1.1.0.0",
+                   "description":  "Quadro kanban com colunas por categoria, rolagem interna sem limite de itens e selecao cruzada por cartao ou coluna.",
+                   "supportUrl": "https://github.com/viniciusduartelage/modern-rankbars/issues",
+                   "gitHubUrl":  ""
+               },
+    "apiVersion":  "5.3.0",
+    "author":  {
+                   "name":  "Vinicius Duarte",
+                   "email":  "nic@orthocrin.com.br"
+               },
+    "assets":  {
+                   "icon":  "assets/icon.png"
+               },
+    "externalJS":  null,
+    "style":  "style/visual.less",
+    "capabilities":  "capabilities.json",
+    "dependencies":  null,
+    "stringResources":  [
+
+                        ],
+    "version":  "1.1.0.0"
+}

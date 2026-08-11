@@ -1,0 +1,113 @@
+.mk-quadro {
+    font-family: "Segoe UI", wf_segoe-ui_normal, helvetica, arial, sans-serif;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 4px;
+    overflow-x: auto;
+    color: #444;
+}
+
+.mk-vazio {
+    color: #999;
+    font-size: 13px;
+    padding: 16px;
+}
+
+.mk-coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.mk-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.95em;
+    letter-spacing: 0.4px;
+    border-bottom: 3px solid;
+    padding: 0 2px 6px 2px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.mk-cab-nome {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mk-cab-qtd {
+    color: #fff;
+    border-radius: 12px;
+    padding: 1px 9px;
+    font-size: 0.9em;
+    margin-left: 6px;
+}
+
+.mk-corpo {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    padding-right: 2px;
+}
+
+.mk-cartao {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 7px 9px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: opacity 0.15s, box-shadow 0.15s, transform 0.1s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.mk-cartao:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.mk-rotulo {
+    font-weight: 800;
+    font-size: 0.85em;
+    color: #555;
+}
+
+.mk-titulo {
+    font-weight: 600;
+    font-size: 0.95em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mk-subtitulo {
+    color: #999;
+    font-size: 0.85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mk-titulo.mk-quebra {
+    white-space: normal;
+    overflow: visible;
+}
+
+.mk-selecionado {
+    outline: 2px solid #444;
+    outline-offset: -1px;
+}
+
+.mk-apagado {
+    opacity: 0.35;
+}
