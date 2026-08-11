@@ -29,7 +29,7 @@ O Modern Kanban resolve os dois lados: é um visual nativo, então **não tem li
 | **Título do cartão** | sim | Texto principal do cartão |
 | **Subtítulo** | não | Segunda linha (ex.: cliente, loja) |
 | **Rótulo (canto do cartão)** | não | Texto pequeno e forte no topo (ex.: data/hora, código) |
-| **Detalhe (hover)** | não | Aparece como dica ao passar o mouse |
+| **Detalhe (hover)** | não | Até **3 campos**; aparecem em linhas na dica ao passar o mouse (ex.: responsável + descrição) |
 | **Ordem das colunas** | não | Número que ordena as colunas (sem ele: ordem alfabética) |
 | **Ordem dos cartões** | não | Ordena os cartões dentro da coluna; aceita data, número ou texto (sem ele: ordem de chegada) |
 
@@ -56,7 +56,7 @@ Todos os grupos ficam no painel padrão de formatação do Power BI:
 | **Título do cartão** | fonte, tamanho, negrito/itálico/sublinhado, cor, quebra em várias linhas |
 | **Subtítulo do cartão** | fonte, tamanho, negrito/itálico/sublinhado, cor |
 
-A **cor de cada coluna** (borda do cabeçalho, contador e faixa dos cartões) vem da paleta do tema do relatório, associada ao nome da coluna. Para personalizar, ajuste o tema do relatório; assim as cores ficam consistentes com os demais visuais.
+A **cor de cada coluna** (borda do cabeçalho, contador e faixa dos cartões) tem dois modos: por padrão vem da paleta do tema do relatório, associada ao nome da coluna; ou ligue **"Cores das colunas (na ordem)"** e escolha manualmente até 8 cores, aplicadas às colunas na ordem em que aparecem no quadro (a mesma definida pelo campo "Ordem das colunas").
 
 ## Exemplo de uso (CRM)
 

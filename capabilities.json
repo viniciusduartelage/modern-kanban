@@ -17,7 +17,7 @@
           "titulo": { "max": 1 },
           "subtitulo": { "max": 1 },
           "rotulo": { "max": 1 },
-          "detalhe": { "max": 1 },
+          "detalhe": { "max": 3 },
           "ordemColuna": { "max": 1 },
           "ordemCartao": { "max": 1 }
         }
@@ -39,6 +39,19 @@
     }
   ],
   "objects": {
+    "coresColunas": {
+      "properties": {
+        "ativar": { "type": { "bool": true } },
+        "cor1": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor2": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor3": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor4": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor5": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor6": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor7": { "type": { "fill": { "solid": { "color": true } } } },
+        "cor8": { "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
     "colunas": {
       "properties": {
         "corFundo": { "type": { "fill": { "solid": { "color": true } } } },

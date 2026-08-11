@@ -18,16 +18,12 @@ import ISelectionManager = powerbi.extensibility.ISelectionManager;
 import ISelectionId = powerbi.visuals.ISelectionId;
 import DataViewTable = powerbi.DataViewTable;
 
-import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
+import { FormattingSettingsService, formattingSettings } from "powerbi-visuals-utils-formattingmodel";
 import { VisualFormattingSettingsModel } from "./settings";
 
 interface EstiloTexto {
-    fontFamily: { value: string };
-    fontSize: { value: number };
-    bold: { value: boolean };
-    italic: { value: boolean };
-    underline: { value: boolean };
-    color: { value: { value: string } };
+    font: formattingSettings.FontControl;
+    color: formattingSettings.ColorPicker;
 }
 
 interface Cartao {
@@ -114,7 +110,7 @@ export class Visual implements IVisual {
                 titulo: this.texto(linha[idx.titulo]),
                 subtitulo: idx.subtitulo >= 0 ? this.texto(linha[idx.subtitulo]) : "",
                 rotulo: idx.rotulo >= 0 ? this.texto(linha[idx.rotulo]) : "",
-                detalhe: idx.detalhe >= 0 ? this.texto(linha[idx.detalhe]) : "",
+                detalhe: idx.detalhes.map((d) => this.texto(linha[d])).filter((t) => t !== "").join("\n"),
                 ordem: idx.ordemCartao >= 0 ? this.chaveOrdem(linha[idx.ordemCartao]) : String(i).padStart(9, "0"),
                 selectionId: this.host.createSelectionIdBuilder().withTable(tabela, i).createSelectionId(),
             };
@@ -126,6 +122,14 @@ export class Visual implements IVisual {
         colunas.sort((a, b) => (a.ordem - b.ordem) || a.nome.localeCompare(b.nome));
         colunas.forEach((c) => c.cartoes.sort((a, b) => a.ordem.localeCompare(b.ordem)));
 
+        // cores personalizadas valem POR POSIÇÃO na ordem de exibição
+        const cfgCores = this.formattingSettings.coresColunasCard;
+        if (cfgCores.ativar.value) {
+            colunas.forEach((c, i) => {
+                if (i < cfgCores.cores.length) { c.cor = cfgCores.cores[i].value.value; }
+            });
+        }
+
         for (const col of colunas) {
             this.raiz.appendChild(this.montarColuna(col));
         }
@@ -134,11 +138,11 @@ export class Visual implements IVisual {
     }
 
     private aplicarTexto(el: HTMLElement, t: EstiloTexto) {
-        el.style.fontFamily = t.fontFamily.value;
-        el.style.fontSize = t.fontSize.value + "px";
-        el.style.fontWeight = t.bold.value ? "700" : "400";
-        el.style.fontStyle = t.italic.value ? "italic" : "normal";
-        el.style.textDecoration = t.underline.value ? "underline" : "none";
+        el.style.fontFamily = t.font.fontFamily?.value ?? "";
+        el.style.fontSize = (t.font.fontSize?.value ?? 12) + "px";
+        el.style.fontWeight = t.font.bold?.value ? "700" : "400";
+        el.style.fontStyle = t.font.italic?.value ? "italic" : "normal";
+        el.style.textDecoration = t.font.underline?.value ? "underline" : "none";
         el.style.color = t.color.value.value;
     }
 
@@ -164,7 +168,7 @@ export class Visual implements IVisual {
             qtd.className = "mk-cab-qtd";
             qtd.style.background = col.cor;
             qtd.style.color = cfg.cabecalhoCard.corTextoContador.value.value;
-            qtd.style.fontSize = Math.max(9, cfg.cabecalhoCard.t.fontSize.value - 1) + "px";
+            qtd.style.fontSize = Math.max(9, (cfg.cabecalhoCard.t.font.fontSize?.value ?? 12) - 1) + "px";
             qtd.textContent = String(col.cartoes.length);
             cab.appendChild(qtd);
         }
@@ -252,12 +256,16 @@ export class Visual implements IVisual {
     private mapearPapeis(tabela: DataViewTable) {
         const acha = (papel: string) =>
             tabela.columns.findIndex((c) => c.roles && (c.roles as Record<string, boolean>)[papel]);
+        const detalhes: number[] = [];
+        tabela.columns.forEach((c, i) => {
+            if (c.roles && (c.roles as Record<string, boolean>)["detalhe"]) { detalhes.push(i); }
+        });
         return {
             coluna: acha("coluna"),
             titulo: acha("titulo"),
             subtitulo: acha("subtitulo"),
             rotulo: acha("rotulo"),
-            detalhe: acha("detalhe"),
+            detalhes,
             ordemColuna: acha("ordemColuna"),
             ordemCartao: acha("ordemCartao"),
         };

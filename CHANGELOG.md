@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0.0 (2026-08-11)
+
+- Controles de fonte no padrão compacto do Power BI (família, tamanho e botões N/I/S no mesmo grupo), no lugar dos switches individuais.
+- **Cores por coluna**: grupo "Cores das colunas (na ordem)" com liga/desliga e 8 seletores; cada cor vale para a coluna naquela posição de exibição (cabeçalho, contador e faixa dos cartões). Desligado, continua a paleta do tema.
+- **Detalhe (hover) aceita até 3 campos**, exibidos em linhas separadas na dica do cartão (ex.: responsável + descrição da tarefa).
+
 ## 1.1.0.0 (2026-08-11)
 
 - Ícone próprio do visual (três colunas kanban na paleta do projeto).

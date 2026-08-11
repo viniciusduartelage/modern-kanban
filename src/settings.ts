@@ -8,33 +8,33 @@ import FormattingSettingsModel = formattingSettings.Model;
 
 const FONTE_PADRAO = "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif";
 
-/** Fábrica dos slices de texto (fonte, tamanho, estilo, cor) usados em vários cards. */
-function slicesDeTexto(prefixo: string, tamanho: number, cor: string, negrito: boolean) {
+/** Controle compacto de fonte (família, tamanho, N/I/S) + cor, padrão do Power BI. */
+function grupoDeTexto(prefixo: string, tamanho: number, cor: string, negrito: boolean) {
     return {
-        fontFamily: new formattingSettings.FontPicker({
-            name: prefixo + "FontFamily",
+        font: new formattingSettings.FontControl({
+            name: prefixo + "Font",
             displayName: "Fonte",
-            value: FONTE_PADRAO,
-        }),
-        fontSize: new formattingSettings.NumUpDown({
-            name: prefixo + "FontSize",
-            displayName: "Tamanho",
-            value: tamanho,
-        }),
-        bold: new formattingSettings.ToggleSwitch({
-            name: prefixo + "Bold",
-            displayName: "Negrito",
-            value: negrito,
-        }),
-        italic: new formattingSettings.ToggleSwitch({
-            name: prefixo + "Italic",
-            displayName: "Itálico",
-            value: false,
-        }),
-        underline: new formattingSettings.ToggleSwitch({
-            name: prefixo + "Underline",
-            displayName: "Sublinhado",
-            value: false,
+            fontFamily: new formattingSettings.FontPicker({
+                name: prefixo + "FontFamily",
+                value: FONTE_PADRAO,
+            }),
+            fontSize: new formattingSettings.NumUpDown({
+                name: prefixo + "FontSize",
+                displayName: "Tamanho",
+                value: tamanho,
+            }),
+            bold: new formattingSettings.ToggleSwitch({
+                name: prefixo + "Bold",
+                value: negrito,
+            }),
+            italic: new formattingSettings.ToggleSwitch({
+                name: prefixo + "Italic",
+                value: false,
+            }),
+            underline: new formattingSettings.ToggleSwitch({
+                name: prefixo + "Underline",
+                value: false,
+            }),
         }),
         color: new formattingSettings.ColorPicker({
             name: prefixo + "Color",
@@ -71,8 +71,34 @@ class ColunasCard extends FormattingSettingsCard {
     slices: Array<FormattingSettingsSlice> = [this.corFundo, this.larguraMin, this.raio, this.espaco];
 }
 
+class CoresColunasCard extends FormattingSettingsCard {
+    ativar = new formattingSettings.ToggleSwitch({
+        name: "ativar",
+        displayName: "Usar cores personalizadas",
+        value: false,
+    });
+    cores: formattingSettings.ColorPicker[] = [];
+
+    name: string = "coresColunas";
+    displayName: string = "Cores das colunas (na ordem)";
+    slices: Array<FormattingSettingsSlice> = [];
+
+    constructor() {
+        super();
+        const padrao = ["#610620", "#A02140", "#C98A00", "#2E8B57", "#8A8A82", "#3B6FA0", "#7A4FA3", "#B5B5AC"];
+        for (let i = 0; i < 8; i++) {
+            this.cores.push(new formattingSettings.ColorPicker({
+                name: "cor" + (i + 1),
+                displayName: "Cor da coluna " + (i + 1),
+                value: { value: padrao[i] },
+            }));
+        }
+        this.slices = [this.ativar, ...this.cores];
+    }
+}
+
 class CabecalhoCard extends FormattingSettingsCard {
-    t = slicesDeTexto("cab", 12, "#444444", true);
+    t = grupoDeTexto("cab", 12, "#444444", true);
     uppercase = new formattingSettings.ToggleSwitch({
         name: "cabUppercase",
         displayName: "Maiúsculas",
@@ -92,8 +118,7 @@ class CabecalhoCard extends FormattingSettingsCard {
     name: string = "cabecalho";
     displayName: string = "Cabeçalho das colunas";
     slices: Array<FormattingSettingsSlice> = [
-        this.t.fontFamily, this.t.fontSize, this.t.bold, this.t.italic, this.t.underline,
-        this.t.color, this.uppercase, this.mostrarContador, this.corTextoContador,
+        this.t.font, this.t.color, this.uppercase, this.mostrarContador, this.corTextoContador,
     ];
 }
 
@@ -137,16 +162,14 @@ class CartoesCard extends FormattingSettingsCard {
 }
 
 class RotuloCard extends FormattingSettingsCard {
-    t = slicesDeTexto("rot", 11, "#555555", true);
+    t = grupoDeTexto("rot", 11, "#555555", true);
     name: string = "rotulo";
     displayName: string = "Rótulo do cartão";
-    slices: Array<FormattingSettingsSlice> = [
-        this.t.fontFamily, this.t.fontSize, this.t.bold, this.t.italic, this.t.underline, this.t.color,
-    ];
+    slices: Array<FormattingSettingsSlice> = [this.t.font, this.t.color];
 }
 
 class TituloCard extends FormattingSettingsCard {
-    t = slicesDeTexto("tit", 13, "#333333", false);
+    t = grupoDeTexto("tit", 13, "#333333", false);
     quebrarLinha = new formattingSettings.ToggleSwitch({
         name: "titQuebrar",
         displayName: "Quebrar em várias linhas",
@@ -154,30 +177,26 @@ class TituloCard extends FormattingSettingsCard {
     });
     name: string = "titulo";
     displayName: string = "Título do cartão";
-    slices: Array<FormattingSettingsSlice> = [
-        this.t.fontFamily, this.t.fontSize, this.t.bold, this.t.italic, this.t.underline,
-        this.t.color, this.quebrarLinha,
-    ];
+    slices: Array<FormattingSettingsSlice> = [this.t.font, this.t.color, this.quebrarLinha];
 }
 
 class SubtituloCard extends FormattingSettingsCard {
-    t = slicesDeTexto("sub", 11, "#999999", false);
+    t = grupoDeTexto("sub", 11, "#999999", false);
     name: string = "subtitulo";
     displayName: string = "Subtítulo do cartão";
-    slices: Array<FormattingSettingsSlice> = [
-        this.t.fontFamily, this.t.fontSize, this.t.bold, this.t.italic, this.t.underline, this.t.color,
-    ];
+    slices: Array<FormattingSettingsSlice> = [this.t.font, this.t.color];
 }
 
 export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     colunasCard = new ColunasCard();
+    coresColunasCard = new CoresColunasCard();
     cabecalhoCard = new CabecalhoCard();
     cartoesCard = new CartoesCard();
     rotuloCard = new RotuloCard();
     tituloCard = new TituloCard();
     subtituloCard = new SubtituloCard();
     cards = [
-        this.colunasCard, this.cabecalhoCard, this.cartoesCard,
+        this.colunasCard, this.coresColunasCard, this.cabecalhoCard, this.cartoesCard,
         this.rotuloCard, this.tituloCard, this.subtituloCard,
     ];
 }
